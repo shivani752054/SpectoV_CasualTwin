@@ -1,0 +1,17 @@
+[
+  "tests/test_end_to_end.py::test_bad_input_rejected",
+  "tests/test_end_to_end.py::test_cannot_intervene_on_outcome",
+  "tests/test_end_to_end.py::test_causal_levers_have_nonzero_effect",
+  "tests/test_end_to_end.py::test_cleaning_fixes_problems",
+  "tests/test_end_to_end.py::test_confidence_outputs",
+  "tests/test_end_to_end.py::test_events_and_multisource_merge",
+  "tests/test_end_to_end.py::test_excel_roundtrip",
+  "tests/test_end_to_end.py::test_graph_is_meaningful",
+  "tests/test_end_to_end.py::test_graph_updates_with_new_data",
+  "tests/test_end_to_end.py::test_intervention_direction_and_downstream",
+  "tests/test_end_to_end.py::test_recommendation_ranks_and_picks_cheapest_effective",
+  "tests/test_end_to_end.py::test_simulator_baseline_reproduces_observed",
+  "tests/test_end_to_end.py::test_simulator_matches_ground_truth",
+  "tests/test_end_to_end.py::test_spurious_correlate_identified",
+  "tests/test_end_to_end.py::test_validation_detects_problems"
+]
