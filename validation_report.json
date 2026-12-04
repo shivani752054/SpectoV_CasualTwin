@@ -1,0 +1,111 @@
+{
+  "runtime_s": 15.4,
+  "rows": 6000,
+  "failure_rate": 0.05216666666666667,
+  "predictor": {
+    "roc_auc": 0.8812964493315003,
+    "pr_auc": 0.4277875256363181,
+    "brier": 0.03771208443195141,
+    "base_rate": 0.05216666666666667,
+    "lift_top10": 5.9105431309904155,
+    "logistic_auc": 0.8945338592417772,
+    "n_failures": 313,
+    "n_rows": 6000,
+    "validation": "blocked 5-fold (contiguous time blocks held out)",
+    "algo": "XGBoost"
+  },
+  "discovery_vs_truth": {
+    "skeleton_precision": 1.0,
+    "skeleton_recall": 0.9473684210526315,
+    "directed_precision": 1.0,
+    "directed_recall": 0.9473684210526315,
+    "missing": [
+      [
+        "vibration",
+        "failure"
+      ]
+    ],
+    "extra": []
+  },
+  "effects_vs_truth": [
+    {
+      "scenario": "boost_cooling_+0.2",
+      "estimated_rel": -0.3365,
+      "ci_low": -0.3769,
+      "ci_high": -0.3086,
+      "true_rel": -0.3139,
+      "abs_error": 0.0226
+    },
+    {
+      "scenario": "reduce_load_-15",
+      "estimated_rel": -0.7578,
+      "ci_low": -0.7764,
+      "ci_high": -0.7441,
+      "true_rel": -0.752,
+      "abs_error": 0.0059
+    },
+    {
+      "scenario": "dehumidify_-10",
+      "estimated_rel": -0.3708,
+      "ci_low": -0.4029,
+      "ci_high": -0.3563,
+      "true_rel": -0.3416,
+      "abs_error": 0.0292
+    },
+    {
+      "scenario": "stabilise_voltage_230",
+      "estimated_rel": -0.4948,
+      "ci_low": -0.5402,
+      "ci_high": -0.3924,
+      "true_rel": -0.4978,
+      "abs_error": 0.003
+    },
+    {
+      "scenario": "maintenance_now",
+      "estimated_rel": -0.1944,
+      "ci_low": -0.248,
+      "ci_high": -0.1424,
+      "true_rel": -0.1628,
+      "abs_error": 0.0317
+    },
+    {
+      "scenario": "set_energy_to_low (spurious lever)",
+      "estimated_rel": 0.0,
+      "ci_low": -0.0,
+      "ci_high": 0.0,
+      "true_rel": 0.0,
+      "abs_error": 0.0
+    }
+  ],
+  "mean_abs_error_rel_effect": 0.015401192546520157,
+  "spurious_correlates": [
+    "energy_consumption"
+  ],
+  "recommended": {
+    "action": "Throttle operating load (-5 % pts)",
+    "cost": 6.0,
+    "rel_reduction": 0.3448451723431507,
+    "ci": [
+      0.3353483593853582,
+      0.35784805558066757
+    ],
+    "prob_effective": 1.0
+  },
+  "refutation": {
+    "n_passed": 3,
+    "placebo": true,
+    "random_common_cause": true,
+    "subset": true
+  },
+  "checklist": {
+    "Users can upload their own datasets (CSV/Excel, validated)": true,
+    "Processes time-series and event data": true,
+    "Causal discovery produces a meaningful directed graph": true,
+    "Distinguishes correlation from causality": true,
+    "Users can simulate interventions": true,
+    "Downstream effects are estimated": true,
+    "Recommendation engine ranks interventions": true,
+    "Confidence layer explains uncertainty": true,
+    "Works end to end": true
+  }
+}
