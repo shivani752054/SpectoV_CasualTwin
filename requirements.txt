@@ -1,0 +1,13 @@
+streamlit>=1.40
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+statsmodels>=0.14
+networkx>=3.3
+plotly>=5.20
+openpyxl>=3.1
+dowhy>=0.12
+pytest>=8.0
+tabulate>=0.9
