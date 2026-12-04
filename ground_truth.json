@@ -1,0 +1,194 @@
+{
+  "generator": "data/generate_data.py",
+  "seed": 42,
+  "n_rows": 6000,
+  "edges": [
+    [
+      "operating_load",
+      "cooling_level"
+    ],
+    [
+      "operating_load",
+      "voltage"
+    ],
+    [
+      "operating_load",
+      "current"
+    ],
+    [
+      "operating_load",
+      "vibration"
+    ],
+    [
+      "voltage",
+      "current"
+    ],
+    [
+      "voltage",
+      "energy_consumption"
+    ],
+    [
+      "current",
+      "energy_consumption"
+    ],
+    [
+      "current",
+      "temperature"
+    ],
+    [
+      "cooling_level",
+      "temperature"
+    ],
+    [
+      "humidity",
+      "temperature"
+    ],
+    [
+      "temperature",
+      "vibration"
+    ],
+    [
+      "temperature",
+      "equipment_health"
+    ],
+    [
+      "vibration",
+      "equipment_health"
+    ],
+    [
+      "humidity",
+      "equipment_health"
+    ],
+    [
+      "maintenance_age",
+      "equipment_health"
+    ],
+    [
+      "equipment_health",
+      "failure"
+    ],
+    [
+      "temperature",
+      "failure"
+    ],
+    [
+      "voltage",
+      "failure"
+    ],
+    [
+      "vibration",
+      "failure"
+    ]
+  ],
+  "params": {
+    "cool_base": 0.45,
+    "cool_load_gain": 0.004,
+    "cool_noise": 0.06,
+    "volt_nom": 230.0,
+    "volt_load_gain": -0.12,
+    "volt_noise": 1.8,
+    "sag_prob": 0.012,
+    "sag_depth": -7.0,
+    "cur_load_gain": 0.11,
+    "cur_volt_gain": 0.06,
+    "cur_noise": 0.25,
+    "en_pf": 0.9,
+    "en_noise": 0.1,
+    "temp_base": 28.0,
+    "temp_cur_gain": 4.5,
+    "temp_cool_gain": -16.0,
+    "temp_hum_gain": 0.3,
+    "temp_noise": 1.2,
+    "vib_base": 0.3,
+    "vib_load_gain": 0.015,
+    "vib_temp_gain": 0.035,
+    "vib_noise": 0.12,
+    "health_base": 97.0,
+    "health_temp_gain": -0.45,
+    "health_vib_gain": -5.0,
+    "health_hum_gain": -0.1,
+    "health_age_gain": -0.1,
+    "health_noise": 3.5,
+    "fail_intercept": -5.3,
+    "fail_health": 0.1,
+    "fail_temp": 0.1,
+    "fail_volt_dev": 0.25,
+    "fail_vib": 0.8
+  },
+  "scenarios": {
+    "boost_cooling_+0.2": {
+      "cooling_level": [
+        "shift",
+        0.2
+      ]
+    },
+    "reduce_load_-15": {
+      "operating_load": [
+        "shift",
+        -15.0
+      ]
+    },
+    "dehumidify_-10": {
+      "humidity": [
+        "shift",
+        -10.0
+      ]
+    },
+    "stabilise_voltage_230": {
+      "voltage": [
+        "set",
+        230.0
+      ]
+    },
+    "maintenance_now": {
+      "maintenance_age": [
+        "set",
+        0.0
+      ]
+    },
+    "set_energy_to_low (spurious lever)": {
+      "energy_consumption": [
+        "shift",
+        -0.5
+      ]
+    }
+  },
+  "true_effects": {
+    "boost_cooling_+0.2": {
+      "all_hours_abs": -0.01998435318613161,
+      "all_hours_rel": -0.36205893470825506,
+      "high_risk_abs": -0.10500553057721987,
+      "high_risk_rel": -0.3139134743342418
+    },
+    "reduce_load_-15": {
+      "all_hours_abs": -0.04208025836165558,
+      "all_hours_rel": -0.7623731112419516,
+      "high_risk_abs": -0.2515341628830251,
+      "high_risk_rel": -0.7519600401075947
+    },
+    "dehumidify_-10": {
+      "all_hours_abs": -0.021585604667979538,
+      "all_hours_rel": -0.3910690007493316,
+      "high_risk_abs": -0.11426220822218501,
+      "high_risk_rel": -0.3415862628469024
+    },
+    "stabilise_voltage_230": {
+      "all_hours_abs": -0.02480075738620901,
+      "all_hours_rel": -0.4493183099586152,
+      "high_risk_abs": -0.16651479879436062,
+      "high_risk_rel": -0.49779510403183286
+    },
+    "maintenance_now": {
+      "all_hours_abs": -0.01010801497208056,
+      "all_hours_rel": -0.183128125224802,
+      "high_risk_abs": -0.05444237735094579,
+      "high_risk_rel": -0.16275519709586436
+    },
+    "set_energy_to_low (spurious lever)": {
+      "all_hours_abs": 0.0,
+      "all_hours_rel": 0.0,
+      "high_risk_abs": 0.0,
+      "high_risk_rel": 0.0
+    }
+  }
+}
